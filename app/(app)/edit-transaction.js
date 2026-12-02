@@ -73,7 +73,10 @@ export default function EditTransaction(){
         if(!user){router.replace('/');return;}
         const {error}=await deleteTransaction(id,user.id);
         if(error)Alert.alert('Erro',error.message);
-        else router.back();
+        else {
+          Alert.alert('Sucesso','Transação excluída.');
+          router.back();
+        }
       }}
     ]);
   }

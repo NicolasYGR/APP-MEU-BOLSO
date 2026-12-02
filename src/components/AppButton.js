@@ -11,7 +11,7 @@ export default function AppButton(
       disabled={disabled || loading}
       >
       {loading ? 
-      <ActivityIndicator color="#fff"/> : <text style={styles.text}>{title}</text>}
+      <ActivityIndicator color="#fff"/> : <Text style={styles.text}>{title}</Text>}
 
       </TouchableOpacity>
     );

@@ -13,7 +13,7 @@ import {
 
 import AppInput from '../src/components/AppInput';
 import AppButton from '../src/components/AppButton';
-import { signIn } from '../src/Services/authService';
+import { signIn } from '../src/services/authService';
 
 export default function Login() {
 
@@ -25,7 +25,7 @@ export default function Login() {
 
     async function handleLogin() {
         if(!email.trim() || !password.trim()){
-            Alert.alert('Atenção', 'Informe seu e-mail e senha'),
+            Alert.alert('Atenção', 'Informe seu e-mail e senha');
             console.log('Atenção', 'Informe seu e-mail e senha');
             return;
         }

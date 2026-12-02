@@ -3,11 +3,10 @@
 // ----------------------------------------------------------------------------
 // ⚠️ Observação do professor: esta função é IGUAL à uploadAvatar de
 // storageService.js (que é a usada pela tela de perfil). Código duplicado
-// deve ser evitado. Além disso, aqui FALTA a linha:
-//     import { supabase } from './supabase';
-// Sem ela, se alguém chamar esta função, ocorrerá o erro "supabase is not defined".
-// Sugestão: apagar este arquivo e manter apenas o storageService.js.
+// deve ser evitado.
 // ============================================================================
+
+import { supabase } from './supabase';
 
 export async function uploadAvatar(userId, uri) {
   // Lê o arquivo da foto e converte em bytes

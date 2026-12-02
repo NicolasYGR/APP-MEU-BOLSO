@@ -17,10 +17,7 @@ import { router } from 'expo-router';
 import AppButton from '../../src/components/AppButton';
 import AppInput from '../../src/components/AppInput';
 import { supabase } from '../../src/services/supabase';
-import { signOut } from '../../src/services/authService';
-// ⚠️ Observação do professor: a função chooseImage (mais abaixo) usa "getCurrentUser",
-// mas ela NÃO foi importada aqui. Sem "import { getCurrentUser } from '../../src/services/authService'"
-// (ou adicionando-a na linha acima junto com signOut), o app dá erro ao escolher a foto.
+import { getCurrentUser, signOut } from '../../src/services/authService';
 
 export default function Profile(){
   const [user,setUser]=useState(null);        // dados do usuário logado
@@ -107,7 +104,7 @@ export default function Profile(){
   }
 
   // 7) Envia a imagem ao Supabase Storage (veja storageService.js).
-  const { error } =
+  const { data, error } =
     await uploadAvatar(
       user.id,
       uri
@@ -121,6 +118,9 @@ export default function Profile(){
 
     return;
   }
+
+  setUser(data.user);
+  setAvatar(data.user.user_metadata?.avatar_url || '');
 
   Alert.alert(
     'Sucesso',
@@ -145,7 +145,11 @@ export default function Profile(){
   // }
 
   // Encerra a sessão e volta ao login.
-  async function logout(){await signOut();router.replace('/');}
+  async function logout(){
+    const {error}=await signOut();
+    if(error){Alert.alert('Erro',error.message);return;}
+    router.replace('/');
+  }
 
   return <ScrollView contentContainerStyle={styles.container}>
     <Text style={styles.title}>Meu perfil</Text>

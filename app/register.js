@@ -12,7 +12,7 @@ import {
 import { useRouter } from 'expo-router';
 import AppButton from '../src/components/AppButton';
 import AppInput from '../src/components/AppInput';
-import { signUp } from '../src/Services/authService';
+import { signUp } from '../src/services/authService';
 
 export default function Register() {
 
@@ -40,7 +40,7 @@ export default function Register() {
                 return;
             }
             else {
-                Alert.alert('Sucesso!', 'Conta criado com sucesso, Faça o login para continuar.'),
+                Alert.alert('Sucesso!', 'Conta criado com sucesso, Faça o login para continuar.');
                 router.replace('/');
             }
         }finally{
